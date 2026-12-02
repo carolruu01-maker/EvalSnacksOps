@@ -1,0 +1,64 @@
+[
+  {
+    "type": "fixed",
+    "rate": null,
+    "startsAt": "2026-11-25T00:00:00.000Z",
+    "endsAt": "2026-12-31T15:59:59.000Z",
+    "applicableProductIds": [],
+    "newCustomerOnly": false,
+    "stackable": false,
+    "id": "coupon-10",
+    "name": "零食尝鲜券",
+    "threshold": 99,
+    "discount": 10,
+    "code": "SNACK10",
+    "status": "active"
+  },
+  {
+    "type": "fixed",
+    "rate": null,
+    "startsAt": "2026-11-25T00:00:00.000Z",
+    "endsAt": "2026-12-31T15:59:59.000Z",
+    "applicableProductIds": [],
+    "newCustomerOnly": true,
+    "stackable": false,
+    "id": "coupon-new",
+    "name": "新客专享券",
+    "threshold": 30,
+    "discount": 5,
+    "code": "NEW5",
+    "status": "active"
+  },
+  {
+    "type": "percentage",
+    "rate": 0.9,
+    "startsAt": "2026-11-25T00:00:00.000Z",
+    "endsAt": "2026-12-31T15:59:59.000Z",
+    "applicableProductIds": [
+      "prod-fruit"
+    ],
+    "newCustomerOnly": false,
+    "stackable": false,
+    "id": "coupon-fruit",
+    "name": "冻干草莓九折券",
+    "threshold": 20,
+    "discount": 0,
+    "code": "FRUIT90",
+    "status": "active"
+  },
+  {
+    "type": "fixed",
+    "rate": null,
+    "startsAt": "2025-12-01T00:00:00.000Z",
+    "endsAt": "2026-01-01T00:00:00.000Z",
+    "applicableProductIds": [],
+    "newCustomerOnly": false,
+    "stackable": false,
+    "id": "coupon-expired",
+    "name": "已过期优惠券",
+    "threshold": 0,
+    "discount": 5,
+    "code": "OLD5",
+    "status": "expired"
+  }
+]

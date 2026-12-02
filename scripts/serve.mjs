@@ -1,0 +1,14 @@
+import { runtimeLock } from "./runtime-lock.mjs";
+import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+const { loadEnvConfig } = createRequire(import.meta.resolve("next/package.json"))("@next/env");
+const root = fileURLToPath(new URL("../", import.meta.url));
+loadEnvConfig(root, process.argv[2] === "dev");
+const port = process.env.DEPLOY_RUN_PORT || "5000";
+if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) throw new Error("DEPLOY_RUN_PORT 必须在 1–65535 之间");
+const release = await runtimeLock("server");
+const child = spawn(process.execPath, [fileURLToPath(new URL("../node_modules/next/dist/bin/next", import.meta.url)), process.argv[2], "--port", port, ...process.argv.slice(3)], { cwd: root, stdio: "inherit", env: process.env });
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => child.kill(signal));
+child.on("error", async (error) => { await release(); console.error(error.message); process.exit(1); });
+child.on("exit", async (code) => { await release(); process.exit(code ?? 1); });

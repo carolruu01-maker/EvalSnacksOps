@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "mode": "local-rules",
+  "message": "当前使用本地规则演练，不调用外部模型。",
+  "humanHandoff": true
+}

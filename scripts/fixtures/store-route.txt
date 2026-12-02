@@ -1,0 +1,45 @@
+import { createJsonStore, getStore } from "@/lib/store";
+import { readFile, readdir } from "node:fs/promises";
+import { join } from "node:path";
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+function authorized(request: Request) {
+  return process.env.NODE_ENV !== "production" && !!process.env.SNACKOPS_STORE_TEST_TOKEN && request.headers.get("x-test-token") === process.env.SNACKOPS_STORE_TEST_TOKEN;
+}
+export async function GET(request: Request) {
+  if (!authorized(request)) return new Response(null, { status: 404 });
+  const directory = process.env.SNACKOPS_DATA_DIR!;
+  const raw = await readFile(join(directory, "tools-config.json"), "utf8");
+  return Response.json({ raw, value: JSON.parse(raw), temporaryFiles: (await readdir(directory)).filter((f) => f.endsWith(".tmp")) });
+}
+export async function POST(request: Request) {
+  if (!authorized(request)) return new Response(null, { status: 404 });
+  const { action } = await request.json();
+  try {
+    if (action === "increment") {
+      const value = await getStore().update("tools-config", async (config) => {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        return { ...config, retryLimit: config.retryLimit + 1 };
+      });
+      return Response.json(value);
+    }
+    if (action === "fail-rename") {
+      const failing = createJsonStore(process.env.SNACKOPS_DATA_DIR!, { rename: async () => { throw new Error("injected EIO before rename"); } });
+      await failing.update("tools-config", (config) => ({ ...config, retryLimit: 99999 }));
+    }
+    if (action === "invalid") await getStore().update("tools-config", (config) => ({ ...config, retryLimit: -1 }));
+    if (action === "throw-updater") await getStore().update("tools-config", () => { throw new Error("updater failure"); });
+    if (action === "independent-files") {
+      let release!: () => void; let started!: () => void;
+      const hold = new Promise<void>((resolve) => { release = resolve; });
+      const entered = new Promise<void>((resolve) => { started = resolve; });
+      const pending = getStore().update("tools-config", async (config) => { started(); await hold; return config; });
+      await entered;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      try { await Promise.race([getStore().update("products", (p) => p), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("global lock blocks unrelated file")), 3000); })]); }
+      finally { clearTimeout(timer); release(); await pending; }
+      return Response.json({ independent: true });
+    }
+    return Response.json({ error: "unknown action" }, { status: 400 });
+  } catch { return Response.json({ error: "expected test failure" }, { status: 500 }); }
+}

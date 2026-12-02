@@ -1,0 +1,10 @@
+[
+  {
+    "id": "ab-demo",
+    "name": "售后回复措辞实验",
+    "status": "draft",
+    "variantA": "先解释规则",
+    "variantB": "先安抚后解释规则",
+    "description": "规划中的实验，尚未分配流量。"
+  }
+]

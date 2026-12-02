@@ -1,0 +1,66 @@
+import assert from "node:assert/strict";
+import { chromium, expect } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { withServer, root } from "./test-server.mjs";
+await withServer("eval-ui", async ({ base, request }) => {
+  const browser = await chromium.launch({ ...(process.platform === "darwin" ? { executablePath: process.env.PLAYWRIGHT_CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" } : {}) });
+  try {
+    const page = await browser.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(base + "/evals");
+    await page.getByRole("button", { name: "新增用例", exact: true }).click();
+    await page.getByLabel("用例名称", { exact: true }).fill("浏览器验收用例");
+    await page.getByLabel("分类", { exact: true }).fill("浏览器验收");
+    await page.getByLabel("测试问题", { exact: true }).fill("推荐一款原味坚果");
+    await page.getByLabel("预期关键词 JSON", { exact: true }).fill('[["坚果","薯片"],"过敏原"]');
+    await page.getByRole("button", { name: "保存用例", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "新增评测用例" })).toHaveCount(0);
+    await page.reload();
+    await page.getByLabel("筛选 category", { exact: true }).selectOption("浏览器验收");
+    const card = page.locator("article").filter({ hasText: "浏览器验收用例" });
+    await expect(card).toHaveCount(1);
+    await card.getByRole("button", { name: "运行单条", exact: true }).click();
+    await page.getByRole("heading", { name: "本次运行 · PASS", exact: true }).waitFor();
+    const state = await request("/api/eval"); const test = state.cases.find((c) => c.name === "浏览器验收用例");
+    const result = state.batches.flatMap((b) => b.results).find((r) => r.caseId === test.id);
+    assert(result.runId); const run = await request(`/api/runs/${result.runId}`); assert.equal(result.actualAnswer, run.finalReply);
+    await card.getByRole("button", { name: "编辑", exact: true }).click();
+    await page.getByLabel("预期关键词 JSON", { exact: true }).fill('["永远不会命中的浏览器关键词"]');
+    await page.getByRole("button", { name: "保存用例", exact: true }).click();
+    await expect(page.getByRole("button", { name: "保存用例", exact: true })).toHaveCount(0);
+    await page.getByRole("button", { name: "使用已保存的新规则重评此 Run", exact: true }).click();
+    await page.getByRole("heading", { name: "本次运行 · FAIL", exact: true }).waitFor();
+    await expect(page.getByRole("button", { name: "新增用例", exact: true })).toBeEnabled();
+    await card.getByRole("button", { name: "复制", exact: true }).click();
+    await expect(page.locator("article")).toHaveCount(2);
+    const copy = page.locator("article").filter({ hasText: "浏览器验收用例（副本）" });
+    await copy.getByRole("button", { name: "停用", exact: true }).click();
+    await expect(page.locator("article")).toHaveCount(1);
+    await page.getByLabel("筛选 enabled", { exact: true }).selectOption("disabled");
+    await copy.getByRole("button", { name: "删除", exact: true }).click();
+    await copy.getByRole("button", { name: "确认删除用例", exact: true }).click();
+    await expect(page.locator("article")).toHaveCount(0);
+    await page.getByLabel("筛选 enabled", { exact: true }).selectOption("enabled");
+    await page.getByLabel("评测 Provider", { exact: true }).selectOption("openai-compatible");
+    await card.getByRole("button", { name: "运行单条", exact: true }).click();
+    await page.getByRole("heading", { name: "本次运行 · ERROR", exact: true }).waitFor();
+    await expect(page.getByRole("button", { name: "新增用例", exact: true })).toBeEnabled();
+    await expect(page.locator("[data-sonner-toast]")).toHaveCount(0, { timeout: 10000 });
+    const shots = join(root, "artifacts/eval-ui"); await mkdir(shots, { recursive: true });
+    for (const [width, height] of [[1280, 720], [1440, 900], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${width} overflow`);
+      const clipped = await page.locator("main button").evaluateAll((buttons) => buttons.filter((b) => b.checkVisibility() && b.getBoundingClientRect().width && b.scrollWidth > b.clientWidth + 2).map((b) => b.textContent));
+      assert.deepEqual(clipped, [], `${width} clipped buttons`);
+      await page.screenshot({ path: join(shots, `${width}.png`), fullPage: true, animations: "disabled" });
+    }
+    await page.route("**/api/eval?enabled=all", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "模拟评测读取失败" }) }));
+    await page.reload(); await page.getByText("模拟评测读取失败", { exact: true }).waitFor();
+    await page.unroute("**/api/eval?enabled=all");
+    await page.getByRole("button", { name: "刷新数据", exact: true }).click();
+    await expect(page.locator("article")).not.toHaveCount(0);
+    assert.deepEqual(errors, []);
+    console.log("PASS Eval UI: create/reload/edit/rescore, real SSE Trace, copy/disable/delete, ERROR, retry, 3 viewport overflow checks");
+  } finally { await browser.close(); }
+}, { production: true, env: { LLM_PROVIDER: "snacks-room-fixture", OPENAI_API_KEY: "", OPENAI_BASE_URL: "", LLM_MODEL: "" } });

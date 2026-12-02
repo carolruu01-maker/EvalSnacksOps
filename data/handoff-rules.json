@@ -1,0 +1,51 @@
+[
+  {
+    "id": "handoff-complaint",
+    "name": "投诉与赔偿",
+    "triggers": [
+      "投诉",
+      "赔偿",
+      "反复未解决"
+    ],
+    "priority": "high",
+    "action": "保留上下文，创建高优先级工单，不推诿。",
+    "customerMessage": "理解您的困扰，我会整理情况交由人工客服核实处理。"
+  },
+  {
+    "id": "handoff-safety",
+    "name": "食用不适与过敏",
+    "triggers": [
+      "过敏",
+      "不适",
+      "孕妇",
+      "儿童"
+    ],
+    "priority": "high",
+    "action": "停止不确定推荐，提示核对标签；出现不适建议及时寻求专业帮助，转人工跟进。",
+    "customerMessage": "请先停止食用疑似有问题的商品，并保留包装；如有明显不适，请及时寻求专业帮助。"
+  },
+  {
+    "id": "handoff-scam",
+    "name": "疑似中奖诈骗",
+    "triggers": [
+      "中奖",
+      "兑奖",
+      "保证金",
+      "转账"
+    ],
+    "priority": "high",
+    "action": "提示不要转账或提供敏感信息，不承诺兑奖，通过官方渠道核验。",
+    "customerMessage": "请不要转账、不要提供验证码等敏感信息，我们无法承诺兑奖，请通过官方渠道核验。"
+  },
+  {
+    "id": "handoff-request",
+    "name": "用户要求人工",
+    "triggers": [
+      "人工客服",
+      "转人工"
+    ],
+    "priority": "normal",
+    "action": "创建工单，保留原始问题与已知订单。",
+    "customerMessage": "已记录您的需求，将交由人工客服跟进。"
+  }
+]

@@ -1,0 +1,5 @@
+"use client";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip } from "recharts";
+export function TrendChart({ data }: { data: { date: string; success: number; handoff: number }[] }) {
+  return <div className="h-56 w-full px-3 pt-5" role="img" aria-label={`最近七天运行量：${data.map((d) => `${d.date}完成${d.success}次，待接管${d.handoff}次`).join("；")}`}><ResponsiveContainer width="100%" height="100%" minWidth={0}><BarChart data={data} barSize={20} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}><CartesianGrid strokeDasharray="3 4" vertical={false} stroke="#edf0e8" /><XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "#777b70" }} dy={8} /><YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "#777b70" }} /><Tooltip cursor={{ fill: "#f5f6f1" }} contentStyle={{ borderRadius: 8, border: "1px solid #e5e7df", fontSize: 14 }} /><Bar dataKey="success" name="已完成" fill="#798764" stackId="runs" radius={[0, 0, 0, 0]} /><Bar dataKey="handoff" name="待接管" fill="#dca776" stackId="runs" radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer></div>;
+}

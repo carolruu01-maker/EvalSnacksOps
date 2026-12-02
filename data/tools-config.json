@@ -1,0 +1,6 @@
+{
+  "timeoutMs": 5000,
+  "retryLimit": 0,
+  "allowWrite": false,
+  "provider": "local-json"
+}

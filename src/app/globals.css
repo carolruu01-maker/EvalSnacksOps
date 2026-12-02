@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@theme inline {
+  --color-background: #f8f9f6;
+  --color-foreground: #272b24;
+  --color-primary: #a64f27;
+  --color-primary-foreground: #ffffff;
+  --color-muted-foreground: #686c64;
+  --color-border: #e5e7df;
+  --color-sidebar: #f2f3ed;
+  --font-sans: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); font-size: 16px; -webkit-font-smoothing: antialiased; }
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), summary { cursor: pointer; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+::selection { background: #f2d7bb; }
+.panel { background: white; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; }
+.panel-heading { padding: 20px 24px; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.panel-title { font-size: 16px; font-weight: 600; }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.data-table th { padding: 12px 24px; color: var(--color-muted-foreground); font-weight: 500; background: #fafbf8; white-space: nowrap; }
+.data-table td { padding: 16px 24px; border-top: 1px solid #eef0e9; }
+.data-table tbody tr:hover { background: #fcfcfa; }
+.field { width: 100%; border: 1px solid #d9ddd1; background: white; border-radius: 8px; padding: 12px; font: inherit; outline: none; }
+.field:focus { border-color: var(--color-primary); box-shadow: 0 0 0 2px #a64f2720; }
+.skip-link { position: fixed; z-index: 100; top: -60px; left: 16px; background: white; padding: 10px; }
+.skip-link:focus { top: 8px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* Keep administrative forms contained at narrow viewport sizes. */
+.field { min-width: 0; }
+.panel-heading { flex-wrap: wrap; }
+
+.field.search-field { padding-left: 2.5rem; }
+.field.status-filter { width: auto; max-width: 100%; }

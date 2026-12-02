@@ -1,0 +1,26 @@
+[
+  {
+    "id": "act-winter",
+    "name": "冬日囤零食",
+    "description": "冬日囤零食满99元减8元，不与优惠券叠加。",
+    "status": "active",
+    "startsAt": "2026-11-25T00:00:00.000Z",
+    "endsAt": "2026-12-15T15:59:59.000Z",
+    "threshold": 99,
+    "discount": 8,
+    "rule": "适用商品满99元减8元，每单限享一次，不与优惠券叠加。",
+    "applicableProductIds": []
+  },
+  {
+    "id": "act-expired",
+    "name": "已结束的尝鲜活动",
+    "description": "过期活动用于边界测试。",
+    "threshold": 50,
+    "discount": 5,
+    "rule": "满50减5",
+    "applicableProductIds": [],
+    "status": "ended",
+    "startsAt": "2026-01-01T00:00:00.000Z",
+    "endsAt": "2026-02-01T00:00:00.000Z"
+  }
+]

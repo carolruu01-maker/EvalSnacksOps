@@ -1,0 +1,91 @@
+[
+  {
+    "id": "prod-nuts",
+    "name": "每日混合坚果",
+    "category": "坚果炒货",
+    "price": 39.9,
+    "stock": 328,
+    "description": "25g × 7袋，原味低温烘焙，无额外添加蔗糖。",
+    "allergens": [
+      "花生",
+      "腰果",
+      "核桃"
+    ],
+    "flavor": "原味",
+    "tags": [
+      "独立包装",
+      "无额外添加蔗糖"
+    ],
+    "ingredients": [
+      "核桃仁",
+      "腰果仁",
+      "花生仁"
+    ],
+    "nutrition": {
+      "per": "100g",
+      "sugarG": 4.5,
+      "energyKj": 2580,
+      "proteinG": 18,
+      "fatG": 54,
+      "sodiumMg": 10
+    },
+    "safetyNote": "营养数值为虚构演示数据，以商品包装为准；特殊人群请核对配料及过敏原。"
+  },
+  {
+    "id": "prod-chips",
+    "name": "海盐脆薯片",
+    "category": "膨化零食",
+    "price": 16.9,
+    "stock": 186,
+    "description": "海盐口味，80g独立包装。",
+    "allergens": [
+      "乳制品"
+    ],
+    "flavor": "海盐味",
+    "tags": [
+      "酥脆",
+      "分享装"
+    ],
+    "ingredients": [
+      "马铃薯",
+      "植物油",
+      "海盐",
+      "乳粉"
+    ],
+    "nutrition": {
+      "per": "100g",
+      "sugarG": 2.1,
+      "energyKj": 2210,
+      "proteinG": 5.5,
+      "fatG": 32,
+      "sodiumMg": 420
+    },
+    "safetyNote": "营养数值为虚构演示数据，以商品包装为准；特殊人群请核对配料及过敏原。"
+  },
+  {
+    "id": "prod-fruit",
+    "name": "冻干草莓",
+    "category": "果干果脯",
+    "price": 25.9,
+    "stock": 96,
+    "description": "20g装，草莓冻干，酸甜酥脆。",
+    "allergens": [],
+    "flavor": "草莓味",
+    "tags": [
+      "果味",
+      "冻干"
+    ],
+    "ingredients": [
+      "草莓"
+    ],
+    "nutrition": {
+      "per": "100g",
+      "sugarG": 52,
+      "energyKj": 1480,
+      "proteinG": 5,
+      "fatG": 1.2,
+      "sodiumMg": 8
+    },
+    "safetyNote": "营养数值为虚构演示数据，以商品包装为准；特殊人群请核对配料及过敏原。"
+  }
+]

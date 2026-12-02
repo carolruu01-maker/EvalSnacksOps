@@ -1,0 +1,10 @@
+{
+  "provider": "openai-compatible",
+  "model": "deepseek-flash",
+  "temperature": 0.2,
+  "enabled": true,
+  "managed": true,
+  "revision": 5,
+  "models": [],
+  "timeoutMs": 30000
+}

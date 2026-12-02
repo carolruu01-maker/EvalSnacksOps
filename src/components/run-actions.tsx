@@ -1,0 +1,15 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+import { useMutation } from "@/hooks/use-mutation";
+import { Button } from "@/components/ui/button";
+import type { RunRecord } from "@/lib/agent/contracts";
+import type { StoreData } from "@/lib/types";
+export function RunActions({ run, annotations }: { run: RunRecord; annotations: StoreData<"annotations"> }) {
+  const router = useRouter(); const action = useMutation<Record<string, unknown>>(); const retry = useMutation<RunRecord>();
+  const [label, setLabel] = useState("需要改进"); const [note, setNote] = useState(""); const [explanation, setExplanation] = useState<unknown>(null);
+  const busy = action.pending || retry.pending || run.status === "RUNNING";
+  return <section className="panel mb-6"><div className="panel-heading"><h2 className="panel-title">运行操作</h2><span className="text-xs text-stone-500">{run.retryOf ? `重试自 ${run.retryOf.slice(0,8)}` : "原始运行"}</span></div><div className="space-y-4 p-5"><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><Link href={`/ops?runId=${encodeURIComponent(run.id)}`}>运营评分与标注</Link></Button><Button disabled={busy} onClick={async () => { const result = await retry.mutate("/api/run/retry", { runId: run.id }); if (result) { toast.success("已创建一次重试运行"); router.push(`/runs/${result.id}`); } }}>重试一次</Button><Button disabled={busy} variant="outline" onClick={async () => { if (await action.mutate(`/api/runs/${run.id}/handoff`, {})) { toast.success("已标记人工接管并建立工单"); router.refresh(); } }}>人工接管</Button><Button disabled={busy} variant="outline" onClick={async () => { const result = await action.mutate("/api/explain", { runId: run.id }); if (result) setExplanation(result); }}>解释运行与风险</Button></div><form className="flex flex-wrap gap-3" onSubmit={async (e) => { e.preventDefault(); if (await action.mutate(`/api/runs/${run.id}/annotate`, { label, note })) { setNote(""); toast.success("标注已保存"); router.refresh(); } }}><select className="field w-auto text-sm" aria-label="标注类型" value={label} onChange={(e) => setLabel(e.target.value)}>{["正确", "错误", "需要改进", "安全风险"].map((v) => <option key={v}>{v}</option>)}</select><input className="field min-w-48 flex-1 text-sm" aria-label="标注说明" placeholder="说明问题与改进建议" maxLength={2000} required value={note} onChange={(e) => setNote(e.target.value)} /><Button variant="outline" disabled={busy || !note.trim()} type="submit">保存标注</Button></form>{(action.error || retry.error) && <p role="alert" className="text-sm text-red-700">{action.error || retry.error}</p>}{annotations.length > 0 && <ul className="space-y-2 border-t border-border pt-4">{annotations.map((a) => <li key={a.id} className="text-sm"><strong>{a.label}</strong> · {a.note}</li>)}</ul>}{explanation !== null && <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words bg-stone-50 p-4 text-xs leading-6">{JSON.stringify(explanation, null, 2)}</pre>}</div></section>;
+}

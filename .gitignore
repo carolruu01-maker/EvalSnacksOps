@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.next-test/
+src/app/api/store-diagnostics/
+.env*
+!.env.example
+*.tsbuildinfo
+artifacts/
+data/*.tmp
+src/app/api/__store-test/
+
+data/.snackops-runtime.lock

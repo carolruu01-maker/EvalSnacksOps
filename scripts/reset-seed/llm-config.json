@@ -1,0 +1,10 @@
+{
+  "provider": "snacks-room-fixture",
+  "model": "snacks-room-fixture-v1",
+  "temperature": 0.2,
+  "enabled": true,
+  "timeoutMs": 30000,
+  "managed": true,
+  "revision": 0,
+  "models": []
+}

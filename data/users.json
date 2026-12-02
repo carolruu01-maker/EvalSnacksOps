@@ -1,0 +1,34 @@
+[
+  {
+    "id": "user-demo",
+    "name": "林女士（演示）",
+    "tier": "常客",
+    "note": "虚构数据，无真实联系方式。",
+    "isNewCustomer": false,
+    "historicalOrderIds": [
+      "SO20261130001"
+    ],
+    "preferences": {
+      "flavors": [
+        "原味"
+      ],
+      "avoidAllergens": [],
+      "lowSugar": true
+    }
+  },
+  {
+    "id": "user-new",
+    "name": "周先生（演示）",
+    "tier": "新客",
+    "note": "首次购买。",
+    "isNewCustomer": true,
+    "historicalOrderIds": [],
+    "preferences": {
+      "flavors": [
+        "海盐味"
+      ],
+      "avoidAllergens": [],
+      "lowSugar": false
+    }
+  }
+]

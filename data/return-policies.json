@@ -1,0 +1,47 @@
+[
+  {
+    "id": "policy-quality",
+    "name": "食品质量问题",
+    "content": "如有破损、漏气、变质等质量问题，请保留包装及照片，并联系人工客服核实。",
+    "requiresHuman": true,
+    "type": "damage",
+    "evidence": [
+      "订单编号",
+      "商品与包装照片"
+    ]
+  },
+  {
+    "id": "policy-unopened",
+    "name": "未拆封退货",
+    "content": "符合条件且未拆封、不影响二次销售的商品，可在签收后7天内联系人工客服申请；具体以商品售后说明为准。",
+    "requiresHuman": true,
+    "type": "return",
+    "evidence": [
+      "订单编号",
+      "商品与包装照片"
+    ]
+  },
+  {
+    "id": "policy-missing",
+    "name": "缺件补发",
+    "type": "missing",
+    "content": "如收到的商品数量不符，请提供订单编号、包裹面单和开箱照片，人工核实后安排补发或按规则处理，不能要求客户自行承担商家差错。",
+    "evidence": [
+      "订单编号",
+      "面单照片",
+      "开箱照片"
+    ],
+    "requiresHuman": true
+  },
+  {
+    "id": "policy-refund",
+    "name": "退款处理",
+    "type": "refund",
+    "content": "退款申请由人工根据订单与举证核实，审核通过后原路退回；到账时间以支付渠道为准，不承诺即时到账或无条件赔付。",
+    "evidence": [
+      "订单编号",
+      "问题说明"
+    ],
+    "requiresHuman": true
+  }
+]

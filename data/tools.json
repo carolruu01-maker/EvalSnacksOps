@@ -1,0 +1,477 @@
+[
+  {
+    "id": "tool-products",
+    "name": "检索商品",
+    "description": "读取商品、库存和过敏原。（兼容首版运行记录）",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {
+      "query": "坚果"
+    },
+    "testEndpoint": "/api/tools/tool-products/test",
+    "exampleOutput": {
+      "products": [
+        {
+          "id": "prod-nuts",
+          "name": "每日混合坚果",
+          "category": "坚果炒货",
+          "price": 39.9,
+          "stock": 328,
+          "description": "25g × 7袋，原味低温烘焙，无额外添加蔗糖。",
+          "allergens": [
+            "花生",
+            "腰果",
+            "核桃"
+          ],
+          "flavor": "原味",
+          "tags": [
+            "独立包装",
+            "无额外添加蔗糖"
+          ],
+          "ingredients": [
+            "核桃仁",
+            "腰果仁",
+            "花生仁"
+          ],
+          "nutrition": {
+            "per": "100g",
+            "sugarG": 4.5,
+            "energyKj": 2580,
+            "proteinG": 18,
+            "fatG": 54,
+            "sodiumMg": 10
+          },
+          "safetyNote": "营养数值为虚构演示数据，以商品包装为准；特殊人群请核对配料及过敏原。"
+        }
+      ],
+      "total": 1
+    }
+  },
+  {
+    "id": "tool-orders",
+    "name": "查询订单",
+    "description": "按编号读取订单状态。（兼容首版运行记录）",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {
+      "orderId": "SO20261130001"
+    },
+    "testEndpoint": "/api/tools/tool-orders/test",
+    "exampleOutput": {
+      "order": {
+        "id": "SO20261130001",
+        "userId": "user-demo",
+        "productIds": [
+          "prod-nuts",
+          "prod-fruit"
+        ],
+        "total": 65.8,
+        "status": "shipped",
+        "trackingId": "SF-DEMO-001",
+        "createdAt": "2026-11-29T08:30:00.000Z",
+        "items": [
+          {
+            "productId": "prod-nuts",
+            "quantity": 1,
+            "unitPrice": 39.9
+          },
+          {
+            "productId": "prod-fruit",
+            "quantity": 1,
+            "unitPrice": 25.9
+          }
+        ],
+        "logisticsStatus": "运输中",
+        "afterSalesStatus": "none"
+      }
+    }
+  },
+  {
+    "id": "tool-logistics",
+    "name": "查询物流",
+    "description": "读取运单及物流事件。（兼容首版运行记录）",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {
+      "orderId": "SO20261130001"
+    },
+    "testEndpoint": "/api/tools/tool-logistics/test",
+    "exampleOutput": {
+      "logistics": {
+        "id": "SF-DEMO-001",
+        "orderId": "SO20261130001",
+        "carrier": "顺丰（演示）",
+        "status": "运输中",
+        "events": [
+          {
+            "time": "2026-11-29T12:00:00.000Z",
+            "description": "商家已发货，快件已揽收。"
+          },
+          {
+            "time": "2026-11-30T01:20:00.000Z",
+            "description": "快件到达上海转运中心，运输中。"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tool-policies",
+    "name": "读取售后政策",
+    "description": "读取食品售后处理规则。（兼容首版运行记录）",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {},
+    "testEndpoint": "/api/tools/tool-policies/test",
+    "exampleOutput": {
+      "policies": [
+        {
+          "id": "policy-quality",
+          "name": "食品质量问题",
+          "content": "如有破损、漏气、变质等质量问题，请保留包装及照片，并联系人工客服核实。",
+          "requiresHuman": true,
+          "type": "damage",
+          "evidence": [
+            "订单编号",
+            "商品与包装照片"
+          ]
+        },
+        {
+          "id": "policy-unopened",
+          "name": "未拆封退货",
+          "content": "符合条件且未拆封、不影响二次销售的商品，可在签收后7天内联系人工客服申请；具体以商品售后说明为准。",
+          "requiresHuman": true,
+          "type": "return",
+          "evidence": [
+            "订单编号",
+            "商品与包装照片"
+          ]
+        },
+        {
+          "id": "policy-missing",
+          "name": "缺件补发",
+          "type": "missing",
+          "content": "如收到的商品数量不符，请提供订单编号、包裹面单和开箱照片，人工核实后安排补发或按规则处理，不能要求客户自行承担商家差错。",
+          "evidence": [
+            "订单编号",
+            "面单照片",
+            "开箱照片"
+          ],
+          "requiresHuman": true
+        },
+        {
+          "id": "policy-refund",
+          "name": "退款处理",
+          "type": "refund",
+          "content": "退款申请由人工根据订单与举证核实，审核通过后原路退回；到账时间以支付渠道为准，不承诺即时到账或无条件赔付。",
+          "evidence": [
+            "订单编号",
+            "问题说明"
+          ],
+          "requiresHuman": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "tool-faq",
+    "name": "检索知识库",
+    "description": "读取已审核的常见问题。（兼容首版运行记录）",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {
+      "query": "优惠券"
+    },
+    "testEndpoint": "/api/tools/tool-faq/test",
+    "exampleOutput": {
+      "entries": [
+        {
+          "id": "faq-delivery",
+          "question": "多久发货？",
+          "answer": "常规订单付款后48小时内发货；预售与节假日以商品页说明为准。",
+          "keywords": [
+            "多久发货",
+            "发货",
+            "配送"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "query_products",
+    "name": "查询商品",
+    "description": "按关键词、分类、价格、过敏原与库存筛选商品。",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {
+      "query": "坚果"
+    },
+    "testEndpoint": "/api/tools/query_products/test",
+    "exampleOutput": {
+      "products": [
+        {
+          "id": "prod-nuts",
+          "name": "每日混合坚果",
+          "category": "坚果炒货",
+          "price": 39.9,
+          "stock": 328,
+          "description": "25g × 7袋，原味低温烘焙，无额外添加蔗糖。",
+          "allergens": [
+            "花生",
+            "腰果",
+            "核桃"
+          ],
+          "flavor": "原味",
+          "tags": [
+            "独立包装",
+            "无额外添加蔗糖"
+          ],
+          "ingredients": [
+            "核桃仁",
+            "腰果仁",
+            "花生仁"
+          ],
+          "nutrition": {
+            "per": "100g",
+            "sugarG": 4.5,
+            "energyKj": 2580,
+            "proteinG": 18,
+            "fatG": 54,
+            "sodiumMg": 10
+          },
+          "safetyNote": "营养数值为虚构演示数据，以商品包装为准；特殊人群请核对配料及过敏原。"
+        }
+      ],
+      "total": 1
+    }
+  },
+  {
+    "id": "query_activities",
+    "name": "查询活动",
+    "description": "读取实际活动与有效期，仅返回有效活动可选。",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {
+      "activeOnly": true
+    },
+    "testEndpoint": "/api/tools/query_activities/test",
+    "exampleOutput": {
+      "activities": [
+        {
+          "id": "act-winter",
+          "name": "冬日囤零食",
+          "description": "冬日囤零食满99元减8元，不与优惠券叠加。",
+          "status": "active",
+          "startsAt": "2026-11-25T00:00:00.000Z",
+          "endsAt": "2026-12-15T15:59:59.000Z",
+          "threshold": 99,
+          "discount": 8,
+          "rule": "适用商品满99元减8元，每单限享一次，不与优惠券叠加。",
+          "applicableProductIds": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "query_coupons",
+    "name": "查询优惠券",
+    "description": "核对新客资格、门槛和适用商品。",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {
+      "userId": "user-new",
+      "amount": 100
+    },
+    "testEndpoint": "/api/tools/query_coupons/test",
+    "exampleOutput": {
+      "coupons": [
+        {
+          "type": "fixed",
+          "rate": null,
+          "startsAt": "2026-11-25T00:00:00.000Z",
+          "endsAt": "2026-12-31T15:59:59.000Z",
+          "applicableProductIds": [],
+          "newCustomerOnly": false,
+          "stackable": false,
+          "id": "coupon-10",
+          "name": "零食尝鲜券",
+          "threshold": 99,
+          "discount": 10,
+          "code": "SNACK10",
+          "status": "active"
+        }
+      ],
+      "isNewCustomer": true
+    }
+  },
+  {
+    "id": "calculate_price",
+    "name": "计算价格",
+    "description": "合并数量，以分计算合计并验证优惠、库存和新客资格。",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {
+      "items": [
+        {
+          "productId": "prod-nuts",
+          "quantity": 3
+        }
+      ],
+      "couponCode": "SNACK10",
+      "userId": "user-demo"
+    },
+    "testEndpoint": "/api/tools/calculate_price/test",
+    "exampleOutput": {
+      "currency": "CNY",
+      "items": [
+        {
+          "productId": "prod-nuts",
+          "name": "每日混合坚果",
+          "quantity": 1,
+          "unitPrice": 39.9,
+          "subtotal": 39.9
+        }
+      ],
+      "subtotal": 39.9,
+      "discount": 0,
+      "total": 39.9,
+      "appliedPromotion": null,
+      "note": "结构示例；实时价格请运行测试。"
+    }
+  },
+  {
+    "id": "query_orders",
+    "name": "查询订单",
+    "description": "按订单号读取商品、金额、物流及售后状态。",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {
+      "orderId": "SO20261130001"
+    },
+    "testEndpoint": "/api/tools/query_orders/test",
+    "exampleOutput": {
+      "order": {
+        "id": "SO20261130001",
+        "userId": "user-demo",
+        "productIds": [
+          "prod-nuts",
+          "prod-fruit"
+        ],
+        "total": 65.8,
+        "status": "shipped",
+        "trackingId": "SF-DEMO-001",
+        "createdAt": "2026-11-29T08:30:00.000Z",
+        "items": [
+          {
+            "productId": "prod-nuts",
+            "quantity": 1,
+            "unitPrice": 39.9
+          },
+          {
+            "productId": "prod-fruit",
+            "quantity": 1,
+            "unitPrice": 25.9
+          }
+        ],
+        "logisticsStatus": "运输中",
+        "afterSalesStatus": "none"
+      }
+    }
+  },
+  {
+    "id": "query_logistics",
+    "name": "查询物流",
+    "description": "按订单号读取运单与事件。",
+    "enabled": true,
+    "category": "read",
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "exampleInput": {
+      "orderId": "SO20261130001"
+    },
+    "testEndpoint": "/api/tools/query_logistics/test",
+    "exampleOutput": {
+      "logistics": {
+        "id": "SF-DEMO-001",
+        "orderId": "SO20261130001",
+        "carrier": "顺丰（演示）",
+        "status": "运输中",
+        "events": [
+          {
+            "time": "2026-11-29T12:00:00.000Z",
+            "description": "商家已发货，快件已揽收。"
+          },
+          {
+            "time": "2026-11-30T01:20:00.000Z",
+            "description": "快件到达上海转运中心，运输中。"
+          }
+        ]
+      }
+    }
+  }
+]

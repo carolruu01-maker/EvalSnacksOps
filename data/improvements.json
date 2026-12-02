@@ -1,0 +1,9 @@
+[
+  {
+    "id": "improve-1",
+    "title": "补充混合意图测试集",
+    "status": "proposed",
+    "source": "运营观察",
+    "description": "增加同时询问优惠券和物流的多意图案例。"
+  }
+]
